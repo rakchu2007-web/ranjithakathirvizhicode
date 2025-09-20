@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Relevance Checker</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1 { color: #2c3e50; }
+        .best { background: #dff0d8; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #2c3e50; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        .btn { display: inline-block; padding: 10px 15px; margin-top: 15px;
+               background: #2c3e50; color: white; text-decoration: none; border-radius: 5px; }
+        .btn:hover { background: #1a252f; }
+    </style>
+</head>
+<body>
+    <h1>Resume Relevance Checker</h1>
+
+    <!-- Upload Form -->
+    <form method="POST" enctype="multipart/form-data">
+        <label><strong>Enter Required Skills (comma-separated):</strong></label><br>
+        <input type="text" name="skills" placeholder="e.g. Python, SQL, Machine Learning" style="width: 60%; padding: 8px;"><br><br>
+
+        <label><strong>Upload Resumes (PDF/DOCX):</strong></label><br>
+        <input type="file" name="resumes" multiple><br><br>
+
+        <button type="submit" class="btn">Upload & Analyze</button>
+    </form>
+
+    {% if best_candidate %}
+        <!-- Best Candidate -->
+        <div class="best">
+            <h2>Best Candidate</h2>
+            <p><strong>Name:</strong> {{ best_candidate.name }}</p>
+            <p><strong>Score:</strong> {{ best_candidate.score }}</p>
+            <p><strong>Experience:</strong> {{ best_candidate.experience }} years</p>
+            <p><strong>Skills Found:</strong> {{ best_candidate.skills_found }}</p>
+        </div>
+
+        <!-- All Candidates Table -->
+        <h2>All Candidates</h2>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Score</th>
+                <th>Experience (Years)</th>
+                <th>Skills Found</th>
+            </tr>
+            {% for candidate in candidates %}
+            <tr>
+                <td>{{ candidate.name }}</td>
+                <td>{{ candidate.score }}</td>
+                <td>{{ candidate.experience }}</td>
+                <td>{{ candidate.skills_found }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <!-- Download CSV -->
+        {% if report_ready %}
+            <a href="/download" class="btn">Download CSV Report</a>
+        {% endif %}
+    {% endif %}
+<header>automated resume relevance check system </header>
+</body>
+</html>
+
+
+--
